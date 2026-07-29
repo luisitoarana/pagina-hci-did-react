@@ -3,15 +3,21 @@ import type { PageId } from '../App';
 
 type Item = { id: PageId; label: string };
 const ITEMS: Item[] = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'marco', label: 'Marco' },
-  { id: 'caso', label: 'Caso' },
-  { id: 'sustento', label: 'Sustento' },
+  { id: 'panel', label: 'Panel' },
+  { id: 'permisos', label: 'Permisos' },
+  { id: 'guardianes', label: 'Guardianes' },
+  { id: 'actividad', label: 'Actividad' },
   { id: 'validacion', label: 'Validación' },
-  { id: 'refs', label: 'Referencias' },
+  { id: 'docs', label: 'Documentación' },
 ];
 
-export function Ribbon({ current, onNavigate }: { current: PageId; onNavigate: (p: PageId) => void }) {
+export function Ribbon({
+  current, onNavigate, onLogout,
+}: {
+  current: PageId;
+  onNavigate: (p: PageId) => void;
+  onLogout: () => void;
+}) {
   const [themeLabel, setThemeLabel] = useState('Oscuro');
 
   const toggleTheme = () => {
@@ -25,7 +31,18 @@ export function Ribbon({ current, onNavigate }: { current: PageId; onNavigate: (
 
   return (
     <div className="ribbon">
-      <span className="r-tag">Actividad HCI · Web3 · 2026</span>
+      <div className="ribbon-brand">
+        <div className="rb-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22s-8-4-8-12V5l8-3 8 3v5c0 8-8 12-8 12z" />
+          </svg>
+        </div>
+        <div className="rb-text">
+          <span className="rb-eyebrow">DID · Soberano</span>
+          <span className="rb-name">Identidad</span>
+        </div>
+      </div>
+
       <nav className="r-nav" aria-label="Menú principal">
         {ITEMS.map((item) => (
           <button
@@ -38,9 +55,18 @@ export function Ribbon({ current, onNavigate }: { current: PageId; onNavigate: (
           </button>
         ))}
       </nav>
-      <button className="theme-btn" onClick={toggleTheme} aria-label="Cambiar tema">
-        {themeLabel}
-      </button>
+
+      <div className="ribbon-actions">
+        <button className="theme-btn" onClick={toggleTheme} aria-label="Cambiar tema">
+          {themeLabel}
+        </button>
+        <button className="logout-btn" onClick={onLogout} aria-label="Cerrar sesión" title="Cerrar sesión">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          Salir
+        </button>
+      </div>
     </div>
   );
 }
